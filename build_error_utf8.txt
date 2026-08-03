@@ -1,0 +1,75 @@
+﻿Running Gradle task 'assembleRelease'...                        
+Font asset "CupertinoIcons.ttf" was tree-shaken, reducing it from 257628 to 848 bytes (99.7% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 8100 bytes (99.5% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+flutter : 
+At line:1 char:1
++ flutter build apk 
+> build_error.txt 
+2>&1
++ ~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+~~
+    + CategoryInfo  
+            : NotS  
+  pecified: (:Str   
+ ing) [], Remote    
+Exception
+    + FullyQualifie 
+   dErrorId : Nati  
+  veCommandError
+ 
+FAILURE: Build 
+failed with an 
+exception.
+
+* What went wrong:
+Execution failed 
+for task ':app:proce
+ssReleaseResources'.
+> A failure 
+occurred while 
+executing com.androi
+d.build.gradle.inter
+nal.res.LinkApplicat
+ionAndroidResourcesT
+ask$TaskAction
+   > Android 
+resource linking 
+failed
+     ERROR: C:\Users
+\LENOVO\Desktop\nado
+r west wood\mobile\n
+ador_mobile\android\
+app\src\main\Android
+Manifest.xml:43:9-46
+:48: AAPT: error: 
+resource 
+string/app_name 
+(aka com.nadorwestwo
+od.nador_mobile:stri
+ng/app_name) not 
+found.
+
+
+* Try:
+> Run with 
+--stacktrace option 
+to get the stack 
+trace.
+> Run with --info 
+or --debug option 
+to get more log 
+output.
+> Run with --scan 
+to get full 
+insights.
+> Get more help at h
+ttps://help.gradle.o
+rg.
+
+BUILD FAILED in 54s
+Running Gradle task 'assembleRelease'...                           55.4s
+Gradle task 
+assembleRelease 
+failed with exit 
+code 1
