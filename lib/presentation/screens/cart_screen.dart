@@ -146,13 +146,18 @@ class _CartScreenState extends State<CartScreen> {
     }).toList();
 
     try {
+      final firstItem = items.first as CartItemEntity;
+      final Map<String, dynamic>? firstChars = (devisItems.first['characteristics'] is Map)
+          ? Map<String, dynamic>.from(devisItems.first['characteristics'] as Map)
+          : null;
+
       final ok = await DevisService().submitDevis({
-        'product_id': items.first.product.id, // For backward compatibility
-        'type_bois': devisItems.first['characteristics']?['Type'],
-        'dimension': devisItems.first['characteristics']?['Dimensions'],
-        'epaisseur': devisItems.first['characteristics']?['Épaisseur'],
-        'finition': devisItems.first['characteristics']?['Finition'],
-        'quantite': items.first.quantity,
+        'product_id': firstItem.product.id, // For backward compatibility
+        'type_bois': firstChars?['Type'],
+        'dimension': firstChars?['Dimensions'],
+        'epaisseur': firstChars?['Épaisseur'],
+        'finition': firstChars?['Finition'],
+        'quantite': firstItem.quantity,
         'items': devisItems,
         'nom': _nomCtrl.text.trim(),
         'email': _emailCtrl.text.trim(),
@@ -251,9 +256,9 @@ class _CartScreenState extends State<CartScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // ── Header Produits sélectionnés ──
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 12),
-                        child: Text('Produits sélectionnés', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: _kCharcoal)),
+                      const Padding(
+                        padding: EdgeInsets.only(bottom: 12),
+                        child: Text('Produits sélectionnés', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: _kCharcoal)),
                       ),
 
                       // ── Cart items ──
@@ -277,7 +282,7 @@ class _CartScreenState extends State<CartScreen> {
                           const Text('Ville *', style: TextStyle(fontSize: 12, color: _kCharcoal)),
                           const SizedBox(height: 4),
                           DropdownButtonFormField<String>(
-                            value: _selectedVille,
+                            initialValue: _selectedVille,
                             hint: const Text('Sélectionnez une ville', style: TextStyle(color: _kMuted, fontSize: 13)),
                             isExpanded: true,
                             validator: (v) => v == null ? 'Requis' : null,
@@ -437,7 +442,7 @@ class _CartScreenState extends State<CartScreen> {
         border: Border.all(color: _kBorder, width: 1.5),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.02),
+            color: Colors.black.withValues(alpha: 0.02),
             blurRadius: 8,
             offset: const Offset(0, 4),
           )
@@ -463,8 +468,8 @@ class _CartScreenState extends State<CartScreen> {
                       ? const Center(child: Icon(Icons.inventory_2_outlined, color: _kMuted))
                       : CachedNetworkImage(
                           imageUrl: imageUrl, fit: BoxFit.cover,
-                          placeholder: (_, __) => const Center(child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: _kAmber))),
-                          errorWidget: (_, __, ___) => const Center(child: Icon(Icons.inventory_2_outlined, color: _kMuted)),
+                          placeholder: (_, _) => const Center(child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: _kAmber))),
+                          errorWidget: (_, _, _) => const Center(child: Icon(Icons.inventory_2_outlined, color: _kMuted)),
                         ),
                 ),
               ),

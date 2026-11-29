@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:nador_mobile/domain/entities/cart_item_entity.dart';
@@ -35,23 +34,33 @@ class AiQuoteService {
     final response = await _dio.post(
       '$_geminiUrl?key=$_geminiApiKey',
       data: {
-        "contents": [
+        'contents': [
           {
-            "parts": [{"text": prompt}]
+            'parts': [{'text': prompt}]
           }
         ],
-        "generationConfig": {
-          "temperature": 0.4,
-          "maxOutputTokens": 250,
+        'generationConfig': {
+          'temperature': 0.4,
+          'maxOutputTokens': 250,
         }
       },
       options: Options(headers: {'Content-Type': 'application/json'}),
     );
 
     if (response.statusCode == 200 && response.data != null) {
-      final text = response.data['candidates'][0]['content']['parts'][0]['text'] as String?;
-      if (text != null && text.isNotEmpty) {
-        return text.trim();
+      final Map<String, dynamic> data = Map<String, dynamic>.from(response.data as Map);
+      final candidates = data['candidates'] as List?;
+      if (candidates != null && candidates.isNotEmpty) {
+        final firstCandidate = candidates[0] as Map<String, dynamic>?;
+        final content = firstCandidate?['content'] as Map<String, dynamic>?;
+        final parts = content?['parts'] as List?;
+        if (parts != null && parts.isNotEmpty) {
+          final firstPart = parts[0] as Map<String, dynamic>?;
+          final text = firstPart?['text'] as String?;
+          if (text != null && text.isNotEmpty) {
+            return text.trim();
+          }
+        }
       }
     }
     throw Exception('Invalid response from Gemini');
@@ -59,44 +68,44 @@ class AiQuoteService {
 
   String _buildPrompt(List<CartItemEntity> items, Map<String, Map<String, String?>> configs, String? userName) {
     final buffer = StringBuffer();
-    buffer.writeln("Tu es un assistant virtuel pour 'Nador Westwood', une entreprise spécialisée dans les portes et panneaux en bois haut de gamme (Quiet Luxury).");
-    buffer.writeln("Rédige un message très courtois, professionnel et concis (maximum 4 phrases) de la part du client adressé à l'équipe commerciale pour demander un devis.");
+    buffer.writeln('Tu es un assistant virtuel pour \'Nador Westwood\', une entreprise spécialisée dans les portes et panneaux en bois haut de gamme (Quiet Luxury).');
+    buffer.writeln('Rédige un message très courtois, professionnel et concis (maximum 4 phrases) de la part du client adressé à l\'équipe commerciale pour demander un devis.');
     if (userName != null && userName.isNotEmpty) {
-      buffer.writeln("Le nom du client est : $userName.");
+      buffer.writeln('Le nom du client est : $userName.');
     }
-    buffer.writeln("\nVoici les articles dans le panier du client :");
+    buffer.writeln('\nVoici les articles dans le panier du client :');
     for (var item in items) {
       final cfg = configs[item.id] ?? {};
-      buffer.write("- ${item.quantity}x ${item.product.name}");
+      buffer.write('- ${item.quantity}x ${item.product.name}');
       final details = cfg.entries.where((e) => e.value != null).map((e) => '${e.key}: ${e.value}').join(', ');
       if (details.isNotEmpty) {
-        buffer.write(" ($details)");
+        buffer.write(' ($details)');
       }
       buffer.writeln();
     }
-    buffer.writeln("\nLe message ne doit pas contenir de salutations variables génériques comme [Votre nom]. Il doit être prêt à être envoyé directement.");
+    buffer.writeln('\nLe message ne doit pas contenir de salutations variables génériques comme [Votre nom]. Il doit être prêt à être envoyé directement.');
     return buffer.toString();
   }
 
   String _generateLocalTemplate(List<CartItemEntity> items, Map<String, Map<String, String?>> configs, String? userName) {
     final buffer = StringBuffer();
-    buffer.write("Bonjour l'équipe Nador Westwood,\n\n");
-    buffer.write("Je souhaiterais obtenir un devis personnalisé pour les articles suivants :\n\n");
+    buffer.write('Bonjour l\'équipe Nador Westwood,\n\n');
+    buffer.write('Je souhaiterais obtenir un devis personnalisé pour les articles suivants :\n\n');
     
     for (var item in items) {
       final cfg = configs[item.id] ?? {};
-      buffer.write("• ${item.quantity}x ${item.product.name}");
+      buffer.write('• ${item.quantity}x ${item.product.name}');
       final details = cfg.entries.where((e) => e.value != null).map((e) => e.value).join(' - ');
       if (details.isNotEmpty) {
-        buffer.write(" ($details)");
+        buffer.write(' ($details)');
       }
       buffer.writeln();
     }
     
-    buffer.write("\nMerci de me faire un retour concernant la disponibilité et la tarification.\n");
-    buffer.write("Cordialement,");
+    buffer.write('\nMerci de me faire un retour concernant la disponibilité et la tarification.\n');
+    buffer.write('Cordialement,');
     if (userName != null && userName.isNotEmpty) {
-      buffer.write("\n$userName");
+      buffer.write('\n$userName');
     }
     
     return buffer.toString();

@@ -133,8 +133,11 @@ class CartApiService {
   Future<int> getCartCount() async {
     try {
       final response = await _dio.get(ApiConstants.quoteCartCount);
-      if (response.data is Map && response.data.containsKey('count')) {
-        return (response.data['count'] as num?)?.toInt() ?? 0;
+      if (response.data is Map) {
+        final data = Map<String, dynamic>.from(response.data as Map);
+        if (data.containsKey('count')) {
+          return (data['count'] as num?)?.toInt() ?? 0;
+        }
       }
       return 0;
     } on DioException catch (e) {

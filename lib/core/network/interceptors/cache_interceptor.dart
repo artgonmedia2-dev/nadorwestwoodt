@@ -48,9 +48,10 @@ class CacheInterceptor extends Interceptor {
       final box = await _getBox();
       final cacheData = box.get(cacheKey);
 
-      if (cacheData != null) {
-        final timestamp = cacheData['timestamp'] as int;
-        final data = cacheData['data'];
+      if (cacheData != null && cacheData is Map) {
+        final map = Map<String, dynamic>.from(cacheData);
+        final timestamp = (map['timestamp'] as num?)?.toInt() ?? 0;
+        final data = map['data'];
         final saveTime = DateTime.fromMillisecondsSinceEpoch(timestamp);
 
         final cacheDuration = _getCacheDurationForPath(options.path);

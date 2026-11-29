@@ -42,7 +42,8 @@ class DevisService {
           : null;
 
       final res = await _dio.post('/devis', data: data, options: options);
-      final ok = res.data is Map && res.data['success'] == true;
+      final Map<String, dynamic>? resData = res.data is Map ? Map<String, dynamic>.from(res.data as Map) : null;
+      final ok = resData != null && resData['success'] == true;
 
       // Notification locale de confirmation (visible même hors connexion FCM)
       if (ok) {
@@ -54,7 +55,7 @@ class DevisService {
           body: 'Votre demande de devis pour $productName a bien été reçue. Réponse sous 24h.',
           data: {
             'type': 'devis_confirmation',
-            'devis_id': res.data['devis_id']?.toString() ?? '',
+            'devis_id': resData['devis_id']?.toString() ?? '',
           },
         );
       }

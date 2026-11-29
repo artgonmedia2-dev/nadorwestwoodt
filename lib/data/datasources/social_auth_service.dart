@@ -127,12 +127,15 @@ class SocialAuthService {
             fields: 'name,email,picture.type(large)',
           );
 
+          final pictureMap = (userData['picture'] is Map) ? Map<String, dynamic>.from(userData['picture'] as Map) : null;
+          final pictureDataMap = (pictureMap?['data'] is Map) ? Map<String, dynamic>.from(pictureMap!['data'] as Map) : null;
+
           return SocialAuthResult(
             provider: 'facebook',
             token: accessToken.tokenString,
             name: userData['name'] as String?,
             email: userData['email'] as String?,
-            avatarUrl: userData['picture']?['data']?['url'] as String?,
+            avatarUrl: pictureDataMap?['url'] as String?,
           );
 
         case LoginStatus.cancelled:

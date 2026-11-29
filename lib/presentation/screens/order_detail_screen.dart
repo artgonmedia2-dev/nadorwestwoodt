@@ -5,6 +5,7 @@ import 'package:nador_mobile/presentation/widgets/order_status_chip.dart';
 import 'package:intl/intl.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:nador_mobile/domain/entities/order_entity.dart';
+import 'package:nador_mobile/domain/entities/address_entity.dart';
 import 'package:nador_mobile/domain/repositories/order_repository.dart';
 import 'package:open_file/open_file.dart';
 import 'package:nador_mobile/l10n/app_localizations.dart';
@@ -108,7 +109,7 @@ class _OrderDetailViewState extends State<OrderDetailView> {
     );
   }
 
-  Widget _buildOrderInfo(dynamic order) {
+  Widget _buildOrderInfo(OrderEntity order) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -184,7 +185,7 @@ class _OrderDetailViewState extends State<OrderDetailView> {
     );
   }
 
-  Widget _buildShippingInfo(dynamic address) {
+  Widget _buildShippingInfo(AddressEntity? address) {
     if (address == null) return const SizedBox();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -199,7 +200,7 @@ class _OrderDetailViewState extends State<OrderDetailView> {
     );
   }
 
-  Widget _buildOrderItems(List<dynamic> items) {
+  Widget _buildOrderItems(List<OrderItemEntity> items) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

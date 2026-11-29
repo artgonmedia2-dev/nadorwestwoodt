@@ -156,7 +156,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   fit: BoxFit.cover,
                   width: double.infinity,
                   memCacheWidth: 800,
-                  placeholder: (_, __) => _shimmerPlaceholder(),
+                  placeholder: (_, _) => _shimmerPlaceholder(),
                   errorWidget: (_, url, err) {
                     debugPrint('IMAGE LOAD ERROR: $url - $err');
                     return _imageFallback();
@@ -237,12 +237,13 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               child: Builder(
                 builder: (context) {
                   final url = _buildImageUrl(images[i]);
-                  if (url.isEmpty)
+                  if (url.isEmpty) {
                     return const Icon(Icons.broken_image, size: 20);
+                  }
                   return CachedNetworkImage(
                     imageUrl: url,
                     fit: BoxFit.cover,
-                    placeholder: (_, __) => _shimmerPlaceholder(),
+                    placeholder: (_, _) => _shimmerPlaceholder(),
                     errorWidget: (_, url, err) =>
                         const Icon(Icons.broken_image, size: 20),
                   );

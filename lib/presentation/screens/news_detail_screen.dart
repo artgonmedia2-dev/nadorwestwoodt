@@ -7,7 +7,6 @@ import 'package:nador_mobile/presentation/blocs/news/news_bloc.dart';
 import 'package:nador_mobile/presentation/blocs/news/news_event.dart';
 import 'package:nador_mobile/presentation/blocs/news/news_state.dart';
 import 'package:nador_mobile/core/utils/image_utils.dart';
-import 'package:nador_mobile/core/constants/api_constants.dart';
 
 class NewsDetailScreen extends StatefulWidget {
   final int newsId;
@@ -90,7 +89,7 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                             decoration: BoxDecoration(
-                              color: Theme.of(context).primaryColor.withOpacity(0.1),
+                              color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(

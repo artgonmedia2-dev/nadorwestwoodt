@@ -12,6 +12,7 @@ import 'package:nador_mobile/presentation/widgets/product_card.dart';
 import 'package:nador_mobile/core/theme/app_colors.dart';
 import 'package:nador_mobile/domain/entities/banner_entity.dart';
 import 'package:nador_mobile/domain/entities/category_entity.dart';
+import 'package:nador_mobile/domain/entities/product_entity.dart';
 import 'package:nador_mobile/core/services/notification_service.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -519,7 +520,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildFeaturedProducts(BuildContext context, dynamic products) {
+  Widget _buildFeaturedProducts(BuildContext context, List<ProductEntity> products) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -771,6 +772,7 @@ class _HeroBannerCarouselState extends State<_HeroBannerCarousel> with WidgetsBi
     });
   }
 
+  @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _timer?.cancel();

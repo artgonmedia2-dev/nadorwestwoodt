@@ -31,7 +31,7 @@ class PdfInvoiceService {
                  pw.Text('Tel : ${order.shippingAddress!.phone}'),
               ],
               pw.SizedBox(height: 30),
-              pw.Table.fromTextArray(
+              pw.TableHelper.fromTextArray(
                 headers: ['Produit', 'Quantite', 'Prix unitaire', 'Prix total'],
                 data: order.items.map((item) => [
                   item.product.name,

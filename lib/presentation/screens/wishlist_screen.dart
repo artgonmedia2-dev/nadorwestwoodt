@@ -341,12 +341,12 @@ class _WishlistItemCard extends StatelessWidget {
                             fit: BoxFit.cover,
                             memCacheWidth: 300,
                             memCacheHeight: 300,
-                            placeholder: (_, __) => Shimmer.fromColors(
+                            placeholder: (_, _) => Shimmer.fromColors(
                               baseColor: AppColors.shimmerBase,
                               highlightColor: AppColors.shimmerHighlight,
                               child: Container(color: Colors.white),
                             ),
-                            errorWidget: (_, __, ___) => const Center(
+                            errorWidget: (_, _, _) => const Center(
                               child: Icon(Icons.broken_image_rounded, color: Colors.grey, size: 28),
                             ),
                           )

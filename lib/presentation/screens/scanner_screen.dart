@@ -2,9 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nador_mobile/core/theme/theme.dart';
-import 'package:nador_mobile/domain/entities/product_entity.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:nador_mobile/presentation/blocs/product/product_bloc.dart';
 
 class ScannerScreen extends StatefulWidget {
   const ScannerScreen({super.key});
@@ -174,14 +171,12 @@ class _ScannerOverlayShape extends ShapeBorder {
   @override
   void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {
     final width = rect.width;
-    final borderWidthSize = width / 2;
     final height = rect.height;
     final borderOffset = borderWidth / 2;
-    final actualBorderLength = this.borderLength > this.cutOutSize / 2 + borderWidthSize ? this.borderLength / 2 : this.borderLength;
-    final actualCutOutSize = this.cutOutSize < width ? this.cutOutSize : width - borderOffset;
+    final actualCutOutSize = cutOutSize < width ? cutOutSize : width - borderOffset;
 
     final backgroundPaint = Paint()
-      ..color = Colors.black.withOpacity(overlayOpacity)
+      ..color = Colors.black.withValues(alpha: overlayOpacity)
       ..style = PaintingStyle.fill;
 
     final borderPaint = Paint()

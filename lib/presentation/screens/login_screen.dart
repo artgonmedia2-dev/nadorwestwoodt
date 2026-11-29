@@ -260,10 +260,12 @@ class _LoginScreenState extends State<LoginScreen>
                             icon: Icons.email_outlined,
                             keyboardType: TextInputType.emailAddress,
                             validator: (value) {
-                              if (value == null || value.isEmpty)
+                              if (value == null || value.isEmpty) {
                                 return 'L\'email est requis';
-                              if (!value.contains('@'))
+                              }
+                              if (!value.contains('@')) {
                                 return 'Entrez un email valide';
+                              }
                               return null;
                             },
                           ),
@@ -276,8 +278,9 @@ class _LoginScreenState extends State<LoginScreen>
                             icon: Icons.lock_outline,
                             isPassword: true,
                             validator: (value) {
-                              if (value == null || value.isEmpty)
+                              if (value == null || value.isEmpty) {
                                 return 'Le mot de passe est requis';
+                              }
                               if (value.length < 6) return 'Trop court';
                               return null;
                             },

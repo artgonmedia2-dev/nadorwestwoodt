@@ -32,7 +32,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
       await OpenFile.open(path);
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
+        ScaffoldMessenger.of(this.context).showSnackBar(
           SnackBar(content: Text('Erreur: ${e.toString().replaceAll("Exception: ", "")}')),
         );
       }
@@ -127,7 +127,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                             const SizedBox(width: 12),
                             Text(
                               AppLocalizations.of(context)!.view_details,
-                              style: TextStyle(fontSize: 12, color: Colors.blue, fontWeight: FontWeight.bold),
+                              style: const TextStyle(fontSize: 12, color: Colors.blue, fontWeight: FontWeight.bold),
                             ),
                           ],
                         ),

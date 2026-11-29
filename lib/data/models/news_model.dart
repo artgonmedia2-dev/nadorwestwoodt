@@ -24,8 +24,8 @@ class NewsModel extends NewsEntity {
       imageUrl: json['image_url']?.toString(),
       readingTime: json['reading_time'] != null ? int.tryParse(json['reading_time'].toString()) ?? 1 : 1,
       publishedAt: json['published_at'] != null ? DateTime.tryParse(json['published_at'].toString()) : null,
-      authorName: json['author'] != null ? json['author']['name']?.toString() : null,
-      categoryName: json['category'] != null ? json['category']['name']?.toString() : null,
+      authorName: (json['author'] is Map) ? (json['author'] as Map)['name']?.toString() : null,
+      categoryName: (json['category'] is Map) ? (json['category'] as Map)['name']?.toString() : null,
     );
   }
 

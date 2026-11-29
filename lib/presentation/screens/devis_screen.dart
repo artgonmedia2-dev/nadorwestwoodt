@@ -184,7 +184,7 @@ class _DevisScreenState extends State<DevisScreen> {
                         const Text('Ville *', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: kText)),
                         const SizedBox(height: 8),
                         DropdownButtonFormField<String>(
-                          value: _selectedVille,
+                          initialValue: _selectedVille,
                           hint: const Text('Sélectionnez une ville', style: TextStyle(color: kMuted, fontSize: 14)),
                           isExpanded: true,
                           validator: (v) => v == null ? 'Requis' : null,

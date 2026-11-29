@@ -6,7 +6,7 @@ import 'package:nador_mobile/presentation/blocs/news/news_bloc.dart';
 import 'package:nador_mobile/presentation/blocs/news/news_event.dart';
 import 'package:nador_mobile/presentation/blocs/news/news_state.dart';
 import 'package:nador_mobile/core/utils/image_utils.dart';
-import 'package:nador_mobile/core/constants/api_constants.dart';
+import 'package:nador_mobile/domain/entities/news_entity.dart';
 
 class NewsListScreen extends StatefulWidget {
   const NewsListScreen({super.key});
@@ -108,7 +108,7 @@ class _NewsListScreenState extends State<NewsListScreen> {
     );
   }
 
-  Widget _buildNewsCard(BuildContext context, dynamic article) {
+  Widget _buildNewsCard(BuildContext context, NewsEntity article) {
     final dateFormat = DateFormat('dd MMM yyyy', 'fr_FR');
     final String dateStr = article.publishedAt != null ? dateFormat.format(article.publishedAt!) : '';
 
@@ -125,7 +125,7 @@ class _NewsListScreenState extends State<NewsListScreen> {
               ClipRRect(
                 borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
                 child: Image.network(
-                  ImageUtils.getFullUrl(article.imageUrl),
+                  ImageUtils.getFullUrl(article.imageUrl!),
                   height: 180,
                   width: double.infinity,
                   fit: BoxFit.cover,
@@ -151,7 +151,7 @@ class _NewsListScreenState extends State<NewsListScreen> {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
-                        color: Theme.of(context).primaryColor.withOpacity(0.1),
+                        color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(

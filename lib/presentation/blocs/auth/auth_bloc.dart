@@ -1,6 +1,5 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../core/errors/exceptions.dart';
 import 'package:nador_mobile/core/errors/error_handler.dart';
 import 'package:nador_mobile/domain/entities/user_entity.dart';
 import 'package:nador_mobile/domain/repositories/auth_repository.dart';
@@ -174,7 +173,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       // Notification for successful login
       await NotificationService.addLocalNotification(
         title: 'Connexion réussie 👋',
-        body: 'Bon retour ${user.name ?? 'chez Nador Westwood'} ! Découvrez nos dernières nouveautés.',
+        body: 'Bon retour ${user.name.isNotEmpty ? user.name : 'chez Nador Westwood'} ! Découvrez nos dernières nouveautés.',
         data: {'type': 'auth'},
       );
 

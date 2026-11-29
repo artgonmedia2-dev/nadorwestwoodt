@@ -174,8 +174,11 @@ class ProductApiService {
   Future<List<dynamic>> getReviews(int productId) async {
     try {
       final response = await _dio.get('/products/$productId/reviews');
-      if (response.data is Map && response.data.containsKey('data')) {
-        return (response.data['data'] as List?) ?? [];
+      if (response.data is Map) {
+        final resMap = Map<String, dynamic>.from(response.data as Map);
+        if (resMap.containsKey('data')) {
+          return (resMap['data'] as List?) ?? [];
+        }
       }
       if (response.data is List) return response.data as List;
       return const [];
